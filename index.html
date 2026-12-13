@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Complete Training Hub — Aerobic, Kettlebell &amp; Core Burn</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #f8fafc;
+      --text-dim: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --accent-text: #34d399;
+      --accent-btn-text: #022c22;
+      --kb: #f59e0b;
+      --kb-soft: rgba(245, 158, 11, 0.14);
+      --kb-border: rgba(245, 158, 11, 0.35);
+      --kb-text: #fbbf24;
+      --core: #f43f5e;
+      --core-soft: rgba(244, 63, 94, 0.14);
+      --core-border: rgba(244, 63, 94, 0.35);
+      --core-text: #fb7185;
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    html.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hi: #cbd5e1;
+      --text: #0f172a;
+      --text-dim: #475569;
+      --text-muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+
+    /* Dynamic Routine Accent Overrides */
+    body[data-routine="aerobic"] {
+      --active-accent: var(--accent);
+      --active-soft: var(--accent-soft);
+      --active-border: var(--accent-border);
+      --active-text: var(--accent-text);
+      --active-btn-text: #022c22;
+    }
+    body[data-routine="kettlebell"] {
+      --active-accent: var(--kb);
+      --active-soft: var(--kb-soft);
+      --active-border: var(--kb-border);
+      --active-text: var(--kb-text);
+      --active-btn-text: #271300;
+    }
+    body[data-routine="core"] {
+      --active-accent: var(--core);
+      --active-soft: var(--core-soft);
+      --active-border: var(--core-border);
+      --active-text: var(--core-text);
+      --active-btn-text: #ffffff;
+    }
+
+    /* Sticky Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.light header { background: rgba(248, 250, 252, 0.9); }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--active-accent);
+      color: var(--active-btn-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand p { font-size: 0.72rem; color: var(--text-dim); margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .btn {
+      border: 1px solid var(--border-hi);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent {
+      background: var(--active-accent);
+      border-color: var(--active-accent);
+      color: var(--active-btn-text);
+    }
+
+    /* Routine Switcher Bar */
+    .routine-switcher-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .routine-switcher {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .routine-tab {
+      border: 1px solid var(--border-hi);
+      background: var(--bg);
+      color: var(--text-dim);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .routine-tab span.sub { font-size: 0.68rem; font-weight: 600; opacity: 0.8; }
+    .routine-tab[data-tab="aerobic"].active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .routine-tab[data-tab="kettlebell"].active {
+      background: var(--kb-soft);
+      border-color: var(--kb);
+      color: var(--kb-text);
+    }
+    .routine-tab[data-tab="core"].active {
+      background: var(--core-soft);
+      border-color: var(--core);
+      color: var(--core-text);
+    }
+
+    /* Main Container */
+    main { max-width: 1200px; margin: 0 auto; padding: 14px; }
+
+    /* Routine Overview Banner */
+    .meta-banner {
+      background: var(--active-soft);
+      border: 1px solid var(--active-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    .meta-banner strong { color: var(--active-text); }
+    .meta-actions { display: flex; gap: 6px; }
+
+    /* Search & Filter Row */
+    .controls-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 768px) {
+      .controls-row { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .search-box { position: relative; flex: 1; max-width: 420px; }
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px 10px 36px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--active-accent); }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+    }
+
+    .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .pill {
+      border: 1px solid var(--border-hi);
+      background: var(--surface);
+      color: var(--text-dim);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--active-accent);
+      border-color: var(--active-accent);
+      color: var(--active-btn-text);
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+    .card.queued { border-color: var(--active-border); }
+    .card.completed { opacity: 0.55; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .card-badges { display: flex; align-items: center; gap: 6px; }
+    .num-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--active-text);
+    }
+    .card-top-btns { display: flex; align-items: center; gap: 5px; }
+    .q-btn {
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      color: var(--text-dim);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-btn.active {
+      background: var(--active-soft);
+      border-color: var(--active-border);
+      color: var(--active-text);
+    }
+    .done-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      background: transparent;
+      color: transparent;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card.completed .done-btn {
+      background: var(--active-accent);
+      border-color: var(--active-accent);
+      color: var(--active-btn-text);
+    }
+
+    .card h3 { font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .aliases { font-size: 0.73rem; color: var(--text-dim); margin-top: 2px; }
+
+    /* Stick-man Stage */
+    .stage {
+      margin: 10px 0;
+      height: 146px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .stage svg { width: 122px; height: 122px; stroke-linecap: round; stroke-linejoin: round; }
+    .tempo-pill {
+      position: absolute;
+      bottom: 7px;
+      left: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      color: var(--text-dim);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .rep-pill {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      background: var(--active-soft);
+      border: 1px solid var(--active-border);
+      color: var(--active-text);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .desc { font-size: 0.79rem; color: var(--text-dim); margin-bottom: 12px; }
+
+    .card-actions {
+      display: flex;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .video-btn {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .video-btn:hover {
+      background: var(--active-accent);
+      border-color: var(--active-accent);
+      color: var(--active-btn-text);
+    }
+    .solo-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-hi);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-header h2 { font-size: 1.05rem; font-weight: 800; }
+    .modal-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+
+    .search-panel {
+      background: var(--bg);
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .search-panel label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--text-dim); }
+    .search-input-row { display: flex; gap: 8px; }
+    .search-input-row input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+    .mod-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mod-chip {
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      color: var(--text-dim);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ext-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 600px) { .ext-links { grid-template-columns: repeat(4, 1fr); } }
+    .ext-link {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 10px 8px;
+      border-radius: 11px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .bg-yt { background: #e11d48; }
+    .bg-shorts { background: #1e293b; border: 1px solid #334155; }
+    .bg-gvid { background: #2563eb; }
+    .bg-gif { background: #7c3aed; }
+
+    .modal-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) { .modal-split { grid-template-columns: 5fr 7fr; } }
+
+    .modal-stickman-box {
+      background: var(--bg);
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .modal-stickman-stage {
+      height: 165px;
+      background: var(--surface);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-stickman-stage svg { width: 140px; height: 140px; stroke-linecap: round; stroke-linejoin: round; }
+
+    .iframe-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-hi);
+    }
+    .iframe-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+    /* Workout Player Modal */
+    .wk-card { max-width: 520px; text-align: center; }
+    .progress-track { width: 100%; height: 5px; background: var(--bg); }
+    .progress-fill { height: 100%; background: var(--active-accent); transition: width 0.25s; }
+    .wk-stage {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--border-hi);
+      border-radius: 22px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wk-stage svg { width: 156px; height: 156px; stroke-linecap: round; stroke-linejoin: round; }
+    .wk-timer {
+      font-size: 3.2rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .wk-controls { display: flex; justify-content: center; gap: 10px; }
+
+    /* Offline / Android Indicator & Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--text);
+      color: var(--bg);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body data-routine="aerobic">
+
+  <!-- Top Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" id="brandIcon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="12" cy="5" r="2.2"/>
+            <path d="M12 8v6M8 10l4-1 4 1M9 20l3-6 3 6"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="headerTitle">1) Aerobic &amp; Mobility Flow</h1>
+          <p id="headerSubtitle">Offline-Ready Android Training Hub</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="playRoutineBtn" class="btn btn-accent">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span>Play (<span id="queueBadge">15</span>)</span>
+        </button>
+        <button id="speedBtn" class="btn" title="Stick-Man Speed">1.0x</button>
+        <button id="themeBtn" class="btn" title="Toggle Dark/Light">☀/☾</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3-Routine Switcher -->
+  <div class="routine-switcher-wrap">
+    <div class="routine-switcher">
+      <button class="routine-tab active" data-tab="aerobic">
+        <span>1) Aerobic</span>
+        <span class="sub">15 Flow Moves</span>
+      </button>
+      <button class="routine-tab" data-tab="kettlebell">
+        <span>2) Kettlebell</span>
+        <span class="sub">8 Power Moves</span>
+      </button>
+      <button class="routine-tab" data-tab="core">
+        <span>4) Core Burn</span>
+        <span class="sub">10 Burn Moves</span>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- Routine Protocol Banner -->
+    <div class="meta-banner">
+      <div id="routineMetaText"></div>
+      <div class="meta-actions">
+        <button id="selectAllBtn" class="btn">Select All</button>
+        <button id="clearQueueBtn" class="btn">Clear</button>
+        <button id="resetDoneBtn" class="btn">Reset ✓</button>
+      </div>
+    </div>
+
+    <!-- Search & Category Pills -->
+    <div class="controls-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search movement, cue, or alias..." />
+      </div>
+      <div class="pills" id="categoryPills"></div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="grid" id="cardsGrid"></div>
+  </main>
+
+  <!-- MODAL 1: VIDEO & GIF LOOKUP DIALOG -->
+  <div class="modal-backdrop" id="videoModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="cat-tag" id="mCatTag">Reference</div>
+          <h2 id="mTitle">Exercise Name</h2>
+          <div class="aliases" id="mAliases"></div>
+        </div>
+        <button class="btn" id="closeVideoModalBtn">✕ Close</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="search-panel">
+          <label for="mSearchInput">Search Video Tutorial or Looping GIF</label>
+          <div class="search-input-row">
+            <input type="text" id="mSearchInput" />
+            <button class="btn btn-accent" id="mLoadEmbedBtn">Load Preview</button>
+          </div>
+          <div class="mod-chips">
+            <button type="button" class="mod-chip" data-mod="proper form tutorial">+ Form Tutorial</button>
+            <button type="button" class="mod-chip" data-mod="shorts demonstration">+ Quick Short</button>
+            <button type="button" class="mod-chip" data-mod="exercise gif">+ GIF Loop</button>
+            <button type="button" class="mod-chip" data-mod="common mistakes fix">+ Mistakes &amp; Fix</button>
+          </div>
+        </div>
+
+        <div class="ext-links">
+          <a id="linkYt" class="ext-link bg-yt" href="#" target="_blank" rel="noopener noreferrer">▶ YouTube Videos</a>
+          <a id="linkShorts" class="ext-link bg-shorts" href="#" target="_blank" rel="noopener noreferrer">📱 YT Shorts</a>
+          <a id="linkGoogle" class="ext-link bg-gvid" href="#" target="_blank" rel="noopener noreferrer">🔍 Google Videos</a>
+          <a id="linkGiphy" class="ext-link bg-gif" href="#" target="_blank" rel="noopener noreferrer">🎞 Looping GIFs</a>
+        </div>
+
+        <div class="modal-split">
+          <div class="modal-stickman-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="cat-tag">Animated Stick-Man</span>
+              <span style="font-size:0.7rem;color:var(--text-dim);" id="mTempo"></span>
+            </div>
+            <div class="modal-stickman-stage">
+              <svg id="mStickmanSvg" viewBox="0 0 120 120"></svg>
+            </div>
+            <div style="font-size:0.78rem;">
+              <strong>How to Perform:</strong>
+              <p id="mInstructions" style="color:var(--text-dim);margin-top:2px;"></p>
+            </div>
+            <div style="font-size:0.78rem;padding-top:6px;border-top:1px solid var(--border-hi);">
+              <strong style="color:var(--active-text);">Form Cue &amp; Benefit:</strong>
+              <p id="mBenefit" style="color:var(--text-dim);margin-top:2px;"></p>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <span style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:var(--text-dim);">
+              In-App Video Search Player (Requires Internet)
+            </span>
+            <div class="iframe-wrap">
+              <iframe id="mIframe" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p style="font-size:0.7rem;color:var(--text-muted);">
+              Note: Stick-man animations and timers work 100% offline on Android. Tap the colored buttons above to open YouTube or GIFs directly in your Android apps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: GUIDED INTERVAL TIMER PLAYER -->
+  <div class="modal-backdrop" id="workoutModal">
+    <div class="modal-card wk-card">
+      <div class="modal-header">
+        <span style="font-size:0.75rem;font-weight:800;color:var(--text-dim);">
+          STEP <span id="wkStep">1</span> OF <span id="wkTotal">15</span>
+        </span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <select id="wkIntervalSel" class="btn" style="padding:5px 8px;">
+            <option value="30">30s / 10s</option>
+            <option value="45" selected>45s / 10s</option>
+            <option value="60">60s / 15s</option>
+          </select>
+          <button class="btn" id="closeWkBtn">✕</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="wkProgress" style="width:10%"></div>
+      </div>
+
+      <div class="modal-body" style="align-items:center;gap:12px;">
+        <div>
+          <span id="wkPhaseBadge" style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:0.7rem;font-weight:800;background:var(--active-soft);color:var(--active-text);margin-bottom:4px;">
+            ACTIVE MOVEMENT
+          </span>
+          <h2 id="wkTitle" style="font-size:1.3rem;">Movement Name</h2>
+          <div class="aliases" id="wkTarget"></div>
+        </div>
+
+        <div class="wk-stage">
+          <svg id="wkStickmanSvg" viewBox="0 0 120 120"></svg>
+          <button id="wkVideoShortcutBtn" class="btn" style="position:absolute;bottom:8px;right:8px;padding:4px 8px;font-size:0.68rem;">
+            ▶ Video/GIF
+          </button>
+        </div>
+
+        <p id="wkCue" style="font-size:0.8rem;color:var(--text-dim);max-width:400px;"></p>
+
+        <div class="wk-timer" id="wkTimer">00:45</div>
+
+        <div class="wk-controls">
+          <button class="btn" id="wkPrevBtn" style="padding:12px 16px;">◀ Prev</button>
+          <button class="btn btn-accent" id="wkPauseBtn" style="padding:12px 26px;font-size:0.9rem;">Pause</button>
+          <button class="btn" id="wkNextBtn" style="padding:12px 16px;">Next ▶</button>
+        </div>
+
+        <div style="font-size:0.74rem;color:var(--text-dim);">
+          Up Next: <strong id="wkNextName" style="color:var(--text);">—</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script>
+    const DATA = {
+      aerobic: {
+        title: '1) Aerobic & Mobility Flow',
+        subtitle: '15-Movement Qigong, Lymphatic & Dynamic Cardio',
+        meta: '<strong>Routine 1 • Lymphatic Flow & Rhythmic Cardio (25–30 min):</strong> Perform <strong>2–3 continuous rounds</strong> (45–60s per move, 10–15s transition). Keep knees soft, shoulders loose, and rhythm fluid.',
+        categories: [
+          { id: 'all', label: 'All (15)' },
+          { id: 'lymphatic', label: 'Lymphatic & Flow' },
+          { id: 'swings', label: 'Swings & Twists' },
+          { id: 'squats', label: 'Squats & Stances' },
+          { id: 'breath', label: 'Breath & Wave' }
+        ],
+        items: [
+          {
+            id: 'ae-1', num: 1, name: 'Lymphatic Hops',
+            aliases: ['Lymphatic Bounces', 'Heel Drops'],
+            cat: 'lymphatic', catLabel: 'Lymphatic & Flow',
+            anim: 'hops', rep: '45–60s', tempo: 'Light 120 BPM Bounce',
+            query: 'lymphatic hops bounce exercise tutorial',
+            instructions: 'Stand tall with knees soft and arms relaxed. Gently bounce on the balls of your feet, letting your heels tap lightly without jarring your spine.',
+            benefit: 'Stimulates lymphatic drainage, wakes up the nervous system, and warms calves.'
+          },
+          {
+            id: 'ae-2', num: 2, name: 'Squats with Arm Raises',
+            aliases: ['Chair Flow Squat', 'Dynamic Reach Squat'],
+            cat: 'squats', catLabel: 'Squats & Stances',
+            anim: 'squatRaise', rep: '45–60s', tempo: 'Smooth & Controlled',
+            query: 'bodyweight squat with front arm raise exercise form',
+            instructions: 'Stand hip-width apart. Sit hips back into a comfortable squat while raising both arms straight forward to overhead height. Stand tall and lower arms.',
+            benefit: 'Coordinates lower-body strength with thoracic extension and shoulder mobility.'
+          },
+          {
+            id: 'ae-3', num: 3, name: 'Arm Swings',
+            aliases: ['Forward & Back Arm Swings', 'Shoulder Pendulum'],
+            cat: 'swings', catLabel: 'Swings & Twists',
+            anim: 'armSwings', rep: '45–60s', tempo: 'Rhythmic Pendulum',
+            query: 'dynamic arm swings warmup exercise tutorial',
+            instructions: 'Keep torso upright and swing both arms smoothly forward and upward, then let momentum carry them behind your hips in a continuous rhythm.',
+            benefit: 'Lubricates the shoulder capsules and boosts upper-body circulation.'
+          },
+          {
+            id: 'ae-4', num: 4, name: 'Chest Openers',
+            aliases: ['Horizontal Arm Hugs', 'Pec Expansion Swings'],
+            cat: 'swings', catLabel: 'Swings & Twists',
+            anim: 'chestOpeners', rep: '45–60s', tempo: 'Open & Cross Flow',
+            query: 'standing chest opener arm swings warmup exercise',
+            instructions: 'Extend arms wide at shoulder height, pinching shoulder blades together on an inhale, then swing arms across your chest into a loose hug on the exhale.',
+            benefit: 'Reverses rounded-shoulder posture and expands ribcage breathing capacity.'
+          },
+          {
+            id: 'ae-5', num: 5, name: 'Trunk Twists & Golfer Swings',
+            aliases: ['Trunk Swings', 'Golfer Swings', 'Golf Swings', 'Knock on the Door of Life'],
+            cat: 'swings', catLabel: 'Swings & Twists',
+            anim: 'trunkTwists', rep: '45–60s', tempo: 'Elastic Rotation',
+            query: 'qigong trunk twists knocking on the door of life golf swings',
+            instructions: 'Stand wider than shoulder-width. Rotate hips and spine left to right, letting relaxed arms wrap around your waist and tap your lower back and belly.',
+            benefit: 'Decompresses the lumbar and thoracic spine while massaging internal organs.'
+          },
+          {
+            id: 'ae-6', num: 6, name: 'Arm Raises',
+            aliases: ['Lateral & Front Elevations', 'Qigong Opening Arms'],
+            cat: 'breath', catLabel: 'Breath & Wave',
+            anim: 'armRaises', rep: '45–60s', tempo: 'Slow Breath-Synced',
+            query: 'qigong arm raises breathing exercise tutorial',
+            instructions: 'Inhale deeply through your nose as you float both arms smoothly overhead; exhale slowly as you press palms gently back down.',
+            benefit: 'Synchronizes breath with shoulder flexion and calms the nervous system.'
+          },
+          {
+            id: 'ae-7', num: 7, name: 'Zen Swings & Dead Arms',
+            aliases: ['Dead Arms', 'Qi Swings', 'Empty Coat Sleeves'],
+            cat: 'swings', catLabel: 'Swings & Twists',
+            anim: 'zenSwings', rep: '45–60s', tempo: 'Heavy Loose Momentum',
+            query: 'zen swings qigong empty coat sleeves exercise',
+            instructions: 'Soften your knees and turn hips side to side with zero tension in shoulders, elbows, or wrists—letting your arms swing like heavy empty sleeves.',
+            benefit: 'Releases chronic neck and trapezius tension through centrifugal relaxation.'
+          },
+          {
+            id: 'ae-8', num: 8, name: 'March Slaps & Knee Taps',
+            aliases: ['Raised Knee Taps', 'Marches', 'Cross-Crawl March'],
+            cat: 'lymphatic', catLabel: 'Lymphatic & Flow',
+            anim: 'marchSlaps', rep: '45–60s', tempo: 'Brisk Aerobic March',
+            query: 'standing knee slaps high knees march exercise',
+            instructions: 'March briskly in place, lifting each knee toward hip height while tapping the raised thigh or opposite knee with your hand.',
+            benefit: 'Elevates heart rate, improves hip flexor mobility, and builds cross-body coordination.'
+          },
+          {
+            id: 'ae-9', num: 9, name: 'Yogi & Plié Squats',
+            aliases: ['Ballet Squats', 'Plié Squats', 'Malasana Flow'],
+            cat: 'squats', catLabel: 'Squats & Stances',
+            anim: 'yogiSquat', rep: '45–60s', tempo: 'Deep Controlled Pulse',
+            query: 'plie squat yogi squat mobility exercise form',
+            instructions: 'Take a wide stance with toes turned out 45°. Lower your tailbone straight down while pressing knees outward over your toes, keeping chest proud.',
+            benefit: 'Opens tight inner thighs, groin, and hips while strengthening glutes and adductors.'
+          },
+          {
+            id: 'ae-10', num: 10, name: 'Horse Dance',
+            aliases: ['Horseback Stance', 'Ma Bu Shift'],
+            cat: 'squats', catLabel: 'Squats & Stances',
+            anim: 'horseDance', rep: '45–60s', tempo: 'Grounded Isometric / Shift',
+            query: 'horse stance exercise form martial arts qigong',
+            instructions: 'Step wide, bend knees into a strong seated horse stance, keep spine vertical, and shift weight or pulse rhythmically with hands at your waist.',
+            benefit: 'Builds foundational leg endurance, pelvic stability, and grounded focus.'
+          },
+          {
+            id: 'ae-11', num: 11, name: 'Lymphatic Tapping',
+            aliases: ['Body Patting', 'Meridian Tapping'],
+            cat: 'lymphatic', catLabel: 'Lymphatic & Flow',
+            anim: 'tapping', rep: '45–60s', tempo: 'Brisk Cupped-Hand Patting',
+            query: 'lymphatic tapping body patting qigong routine',
+            instructions: 'Using relaxed, slightly cupped hands, briskly tap along your collarbones, chest, down the inside and outside of arms, ribs, and legs.',
+            benefit: 'Breaks up stagnation, stimulates surface blood flow, and activates lymph nodes.'
+          },
+          {
+            id: 'ae-12', num: 12, name: 'Abdominal Breathing',
+            aliases: ['Diaphragmatic Belly Breath', 'Dan Tian Breathing'],
+            cat: 'breath', catLabel: 'Breath & Wave',
+            anim: 'breathing', rep: '45–60s', tempo: '4s Inhale / 6s Exhale',
+            query: 'standing diaphragmatic abdominal breathing exercise',
+            instructions: 'Place both hands over your lower belly. Inhale deeply through your nose so your belly expands into your hands; exhale smoothly as belly draws in.',
+            benefit: 'Activates the vagus nerve, lowers cortisol, and resets respiratory efficiency.'
+          },
+          {
+            id: 'ae-13', num: 13, name: 'Body Waves',
+            aliases: ['Spinal Wave', 'Dragon Spine Flow'],
+            cat: 'breath', catLabel: 'Breath & Wave',
+            anim: 'bodyWaves', rep: '45–60s', tempo: 'Fluid Undulation',
+            query: 'standing spinal body wave mobility exercise tutorial',
+            instructions: 'Initiate a smooth wave from your knees through your pelvis, rippling up each vertebra of your spine to your chest and head like an ocean wave.',
+            benefit: 'Restores segmental spinal articulation and relieves stiffness from sitting.'
+          },
+          {
+            id: 'ae-14', num: 14, name: 'Arm Waves',
+            aliases: ['Silk Reeling Arms', 'Fluid Wing Wave'],
+            cat: 'lymphatic', catLabel: 'Lymphatic & Flow',
+            anim: 'armWaves', rep: '45–60s', tempo: 'Continuous S-Wave',
+            query: 'arm wave mobility exercise qigong tutorial',
+            instructions: 'Lift elbows first, followed sequentially by wrists and fingertips, creating a soft, continuous wave motion through both arms.',
+            benefit: 'Mobilizes shoulders, elbows, wrists, and fingers in a single kinetic chain.'
+          },
+          {
+            id: 'ae-15', num: 15, name: 'Windmill & Push Side',
+            aliases: ['Windmill', 'Push Side', 'Side Reach & Hinge'],
+            cat: 'swings', catLabel: 'Swings & Twists',
+            anim: 'windmill', rep: '45–60s', tempo: 'Alternating Side Reach',
+            query: 'standing windmill exercise side reach mobility',
+            instructions: 'Stand in a wide stance with arms out in a T. Hinge at the hips to reach one hand toward the opposite foot while extending the top arm skyward.',
+            benefit: 'Stretches hamstrings, obliques, and lats while building rotational hip control.'
+          }
+        ]
+      },
+
+      kettlebell: {
+        title: '2) Kettlebell Power & Flow',
+        subtitle: '8-Movement Full-Body Strength & Ballistic Conditioning',
+        meta: '<strong>Routine 2 • Full-Body Kettlebell Flow & Power (30–35 min):</strong> Perform <strong>3 rounds</strong> with 60–90s rest between rounds. Focus on crisp hip-hinge mechanics and tight core bracing.',
+        categories: [
+          { id: 'all', label: 'All (8)' },
+          { id: 'ballistic', label: 'Ballistics & Swings' },
+          { id: 'strength', label: 'Squat, Hinge & Press' },
+          { id: 'core-kb', label: 'Core & Warmup' }
+        ],
+        items: [
+          {
+            id: 'kb-1', num: 1, name: 'Around the World + Core Halos',
+            aliases: ['Waist Orbit & Head Halo', 'KB Shoulder Warmup'],
+            cat: 'core-kb', catLabel: 'Core & Warmup',
+            anim: 'kbHalo', rep: '10 + 10 / dir', tempo: 'Controlled Orbit',
+            query: 'kettlebell around the world and halo exercise form',
+            instructions: 'Pass the kettlebell smoothly around your waist 10x each direction, then orbit it closely around your head 10x each direction with elbows tucked.',
+            benefit: 'Warms up rotator cuffs, thoracic mobility, and anti-rotation oblique stability.'
+          },
+          {
+            id: 'kb-2', num: 2, name: 'Hand-to-Hand Kettlebell Swings',
+            aliases: ['Alternating Single-Arm Swing', 'Switch Swing'],
+            cat: 'ballistic', catLabel: 'Ballistics & Swings',
+            anim: 'kbSwing', rep: '20 total', tempo: 'Explosive Hip Snap',
+            query: 'hand to hand kettlebell swing proper form tutorial',
+            instructions: 'Hinge hips back with a flat spine, snap glutes forward to float the bell to chest height, and switch hands cleanly at the weightless top.',
+            benefit: 'Builds posterior-chain explosive power, grip agility, and high metabolic output.'
+          },
+          {
+            id: 'kb-3', num: 3, name: 'Single-Arm Clean & Press',
+            aliases: ['KB Clean to Overhead Press', 'Rack & Press'],
+            cat: 'strength', catLabel: 'Squat, Hinge & Press',
+            anim: 'kbCleanPress', rep: '8–10 / side', tempo: 'Crisp Clean, Strong Press',
+            query: 'kettlebell clean and press proper form tutorial',
+            instructions: 'Hike the bell back and zip it smoothly into the front rack (forearm vertical, thumb at collarbone), then brace abs and press straight overhead.',
+            benefit: 'Develops full-body tension, shoulder strength, and unilateral core stability.'
+          },
+          {
+            id: 'kb-4', num: 4, name: 'Pause Goblet Squat',
+            aliases: ['Horn-Grip Goblet Squat', 'Bottom-Pause Squat'],
+            cat: 'strength', catLabel: 'Squat, Hinge & Press',
+            anim: 'kbGoblet', rep: '12 reps', tempo: '3s Down • 2s Pause',
+            query: 'kettlebell goblet squat proper form tutorial',
+            instructions: 'Hold the bell by the horns tight against your chest, descend until elbows brush inner knees, pause 2 full seconds at the bottom, and drive up.',
+            benefit: 'Strengthens quads, glutes, and upper back posture without spinal compression.'
+          },
+          {
+            id: 'kb-5', num: 5, name: 'Kickstand Romanian Deadlift',
+            aliases: ['B-Stance KB RDL', 'Single-Leg Bias Hinge'],
+            cat: 'strength', catLabel: 'Squat, Hinge & Press',
+            anim: 'kbRdl', rep: '10 / leg', tempo: 'Slow Eccentric Hinge',
+            query: 'kettlebell kickstand rdl romanian deadlift form',
+            instructions: 'Place one foot slightly back on its toes for balance (80% weight on front leg). Push hips straight back with a flat spine until hamstrings load deeply.',
+            benefit: 'Isolates each hamstring and glute safely while reinforcing pure hip-hinge mechanics.'
+          },
+          {
+            id: 'kb-6', num: 6, name: 'Kettlebell Snatch',
+            aliases: ['Single-Arm Overhead Snatch', 'Ballistic Punch'],
+            cat: 'ballistic', catLabel: 'Ballistics & Swings',
+            anim: 'kbSnatch', rep: '8 / arm', tempo: 'Explosive Pull & Punch',
+            query: 'kettlebell snatch proper form wrist protection tutorial',
+            instructions: 'Hinge and drive hips powerfully; pull the bell close to your torso and punch your hand straight through the handle overhead so it lands softly on your forearm.',
+            benefit: 'Peak cardiovascular conditioning and full-body ballistic power.'
+          },
+          {
+            id: 'kb-7', num: 7, name: 'Two-Hand Kettlebell High Pull',
+            aliases: ['Sumo High Pull', 'Explosive Upright Row'],
+            cat: 'ballistic', catLabel: 'Ballistics & Swings',
+            anim: 'kbHighPull', rep: '10–12 reps', tempo: 'Snap Hips, Pull Elbows',
+            query: 'kettlebell two hand high pull exercise form',
+            instructions: 'Start with a powerful hip-hinge snap, then pull elbows high and back to bring the bell to collarbone height while keeping wrists straight.',
+            benefit: 'Targets upper back, rear delts, traps, and glutes in one explosive finisher.'
+          },
+          {
+            id: 'kb-8', num: 8, name: 'Kettlebell Rotational Woodchop',
+            aliases: ['Diagonal KB Chop', 'Core Rotation Chop'],
+            cat: 'core-kb', catLabel: 'Core & Warmup',
+            anim: 'kbWoodchop', rep: '10 / side', tempo: 'Controlled Power Diagonal',
+            query: 'kettlebell woodchop oblique core exercise form',
+            instructions: 'Hold the bell by the horns. Pivot your back foot as you sweep the bell diagonally from outside your hip up across your opposite shoulder.',
+            benefit: 'Trains rotational core power and obliques—great alternative to overhead snatches.'
+          }
+        ]
+      },
+
+      core: {
+        title: '4) Core Burn & Metabolic',
+        subtitle: '10-Movement Bodyweight Conditioning & Floor Core',
+        meta: '<strong>Routine 4 • Core & Metabolic Conditioning (30–35 min):</strong> Complete <strong>3 rounds</strong> with 60–90s rest between rounds. Keep lower back pressed into the floor on all supine abs moves.',
+        categories: [
+          { id: 'all', label: 'All (10)' },
+          { id: 'cardio-burn', label: 'Cardio & Full-Body' },
+          { id: 'floor-abs', label: 'Floor Abs & Obliques' },
+          { id: 'planks', label: 'Planks & Stability' }
+        ],
+        items: [
+          {
+            id: 'cb-1', num: 1, name: 'Jumping Jacks',
+            aliases: ['Star Jumps', 'Cardio Primer'],
+            cat: 'cardio-burn', catLabel: 'Cardio & Full-Body',
+            anim: 'jumpingJacks', rep: '50 reps', tempo: 'Brisk Aerobic Pace',
+            query: 'jumping jacks proper form cardio warmup',
+            instructions: 'Jump feet wide while sweeping arms overhead to touch, then rebound smoothly back to attention on the balls of your feet.',
+            benefit: 'Rapidly elevates heart rate and body temperature at the start of each round.'
+          },
+          {
+            id: 'cb-2', num: 2, name: 'Push-Ups',
+            aliases: ['Strict Plank Push-Up', 'Chest & Core Press'],
+            cat: 'cardio-burn', catLabel: 'Cardio & Full-Body',
+            anim: 'pushups', rep: '25–40 reps', tempo: '45° Elbow Tuck',
+            query: 'perfect push up proper form elbow angle tutorial',
+            instructions: 'Lock your body into a rigid plank, tuck elbows at ~45° from your ribs, lower chest to an inch off the floor, and press up cleanly.',
+            benefit: 'Builds chest, triceps, and anterior core anti-extension strength.'
+          },
+          {
+            id: 'cb-3', num: 3, name: 'Bodyweight Squats',
+            aliases: ['Air Squats', 'Tempo Metabolic Squats'],
+            cat: 'cardio-burn', catLabel: 'Cardio & Full-Body',
+            anim: 'airSquats', rep: '40 reps', tempo: 'Continuous Rhythm',
+            query: 'bodyweight air squat proper form tutorial',
+            instructions: 'Stand shoulder-width apart, sit hips back and down to parallel with arms out for balance, and drive up briskly without pausing at the top.',
+            benefit: 'Drives high calorie burn and muscular endurance through the largest muscle groups.'
+          },
+          {
+            id: 'cb-4', num: 4, name: 'Mountain Climbers (Standard)',
+            aliases: ['Knee-to-Chest Climbers', 'Plank Sprints'],
+            cat: 'cardio-burn', catLabel: 'Cardio & Full-Body',
+            anim: 'mountainClimbers', rep: '20 reps', tempo: 'Fast Piston Knees',
+            query: 'mountain climbers proper form core cardio exercise',
+            instructions: 'Hold a strong high plank with shoulders over wrists and drive alternating knees straight toward your chest without bouncing your hips.',
+            benefit: 'Combines lower-ab compression with high-intensity cardio conditioning.'
+          },
+          {
+            id: 'cb-5', num: 5, name: 'Wide Spider-Man Climbers',
+            aliases: ['Wide Mountain Climbers', 'Groin & Oblique Climbers'],
+            cat: 'planks', catLabel: 'Planks & Stability',
+            anim: 'spiderClimbers', rep: '20 reps', tempo: 'Wide Outside Step',
+            query: 'spiderman mountain climbers exercise proper form',
+            instructions: 'From a high plank, step each foot wide outside your same-side hand, squeezing your obliques and opening your hips on every rep.',
+            benefit: 'Targets lateral obliques and hip mobility simultaneously.'
+          },
+          {
+            id: 'cb-6', num: 6, name: 'Suitcase Crunches',
+            aliases: ['Tuck-Up Crunches', 'Hollow-to-Tuck Crunch'],
+            cat: 'floor-abs', catLabel: 'Floor Abs & Obliques',
+            anim: 'suitcaseCrunch', rep: '20 reps', tempo: 'Controlled Squeeze',
+            query: 'suitcase crunch ab exercise proper form',
+            instructions: 'Start extended near the floor with lower back pressed down; simultaneously curl shoulders up and tuck knees to chest while wrapping arms around shins.',
+            benefit: 'Hits both upper and lower rectus abdominis together in one full-range contraction.'
+          },
+          {
+            id: 'cb-7', num: 7, name: 'Bicycle Crunches',
+            aliases: ['Cross-Body Elbow-to-Knee', 'Oblique Pedals'],
+            cat: 'floor-abs', catLabel: 'Floor Abs & Obliques',
+            anim: 'bicycleCrunch', rep: '20 reps', tempo: 'Slow Full Rotation',
+            query: 'bicycle crunch proper form avoid neck pull',
+            instructions: 'Extend one leg straight out inches off the floor while rotating your opposite shoulder—not just your elbow—across toward the bent knee.',
+            benefit: 'Maximizes internal and external oblique activation.'
+          },
+          {
+            id: 'cb-8', num: 8, name: 'Lying Leg Lifts',
+            aliases: ['Straight-Leg Raises', 'Lower Ab Lifts'],
+            cat: 'floor-abs', catLabel: 'Floor Abs & Obliques',
+            anim: 'legLifts', rep: '20 reps', tempo: '3s Controlled Lower',
+            query: 'lying leg raises lower abs proper form lower back flat',
+            instructions: 'Place hands under hips/glutes to anchor your pelvis, press lower back flat into the mat, raise straight legs to 90°, and lower slowly.',
+            benefit: 'Strengthens lower abs and hip flexors while teaching pelvic control.'
+          },
+          {
+            id: 'cb-9', num: 9, name: 'Forearm Plank Hold',
+            aliases: ['RKC Hardstyle Plank', 'Elbow Plank'],
+            cat: 'planks', catLabel: 'Planks & Stability',
+            anim: 'forearmPlank', rep: '60–90 sec', tempo: 'Max Full-Body Tension',
+            query: 'forearm plank proper form posterior pelvic tilt',
+            instructions: 'Stack elbows directly under shoulders, tuck tailbone slightly under, squeeze glutes and quads hard, and breathe steadily behind your braced core.',
+            benefit: 'Builds deep transverse abdominis endurance and spinal stability.'
+          },
+          {
+            id: 'cb-10', num: 10, name: 'Side Plank Hold',
+            aliases: ['Lateral Oblique Bridge', 'Side Elbow Plank'],
+            cat: 'planks', catLabel: 'Planks & Stability',
+            anim: 'sidePlank', rep: '30–60s / side', tempo: 'Hips High & Stacked',
+            query: 'side plank proper form oblique stability exercise',
+            instructions: 'Prop up on one forearm with elbow under shoulder, stack feet (or stagger for balance), and drive hips high so your body forms a straight line.',
+            benefit: 'Strengthens obliques and quadratus lumborum to protect the lower back.'
+          }
+        ]
+      }
+    };
+
+    // App State
+    let activeRoutineKey = 'aerobic';
+    let activeCategory = 'all';
+    let searchTerm = '';
+    let speedMult = 1.0;
+    let queues = {
+      aerobic: new Set(DATA.aerobic.items.map(i => i.id)),
+      kettlebell: new Set(DATA.kettlebell.items.map(i => i.id)),
+      core: new Set(DATA.core.items.map(i => i.id))
+    };
+    let completedIds = new Set();
+    let currentModalItem = null;
+
+    // Timer Player State
+    let wkQueue = [];
+    let wkIdx = 0;
+    let wkPhase = 'work';
+    let wkSecs = 45;
+    let wkPaused = false;
+    let wkTimer = null;
+    let audioCtx = null;
+
+    function beep(freq = 660, dur = 0.14) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._tId);
+      window._tId = setTimeout(() => t.classList.remove('show'), 1700);
+    }
+
+    function getAccentColor() {
+      if (activeRoutineKey === 'kettlebell') return '#f59e0b';
+      if (activeRoutineKey === 'core') return '#f43f5e';
+      return '#10b981';
+    }
+
+    function getStickmanSVG(animType) {
+      const col = getAccentColor();
+      return `
+        <g class="sm-root" data-anim="${animType}">
+          <line class="sm-floor" x1="18" y1="106" x2="102" y2="106" stroke="#334155" stroke-width="2" opacity="0.5"/>
+          <ellipse class="sm-shadow" cx="60" cy="107" rx="18" ry="2.5" fill="${col}" opacity="0.25"/>
+          <circle class="sm-aura" cx="60" cy="56" r="0" fill="${col}" opacity="0.18"/>
+          <polyline class="sm-arm-l" points="60,42 44,56 38,70" fill="none" stroke="#64748b" stroke-width="4.4"/>
+          <polyline class="sm-leg-l" points="60,72 50,89 48,105" fill="none" stroke="${col}" stroke-width="4.6" opacity="0.8"/>
+          <polyline class="sm-leg-r" points="60,72 70,89 72,105" fill="none" stroke="${col}" stroke-width="4.8"/>
+          <path class="sm-torso" d="M 60 36 Q 60 54 60 72" fill="none" stroke="currentColor" stroke-width="5.2"/>
+          <circle class="sm-head" cx="60" cy="23" r="8.2" fill="currentColor"/>
+          <polyline class="sm-arm-r" points="60,42 76,56 82,70" fill="none" stroke="${col}" stroke-width="4.8"/>
+          <g class="sm-kb" style="display:none;">
+            <path class="sm-kb-handle" d="M -4 -5 A 4 4 0 0 1 4 -5" fill="none" stroke="#fde68a" stroke-width="2"/>
+            <circle class="sm-kb-bell" cx="0" cy="1" r="6.5" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.2"/>
+          </g>
+        </g>
+      `;
+    }
+
+    function animateStickmen(ts) {
+      const t = (ts / 1000) * speedMult;
+      document.querySelectorAll('.sm-root').forEach(root => {
+        const type = root.getAttribute('data-anim');
+        const head = root.querySelector('.sm-head');
+        const torso = root.querySelector('.sm-torso');
+        const armL = root.querySelector('.sm-arm-l');
+        const armR = root.querySelector('.sm-arm-r');
+        const legL = root.querySelector('.sm-leg-l');
+        const legR = root.querySelector('.sm-leg-r');
+        const shadow = root.querySelector('.sm-shadow');
+        const aura = root.querySelector('.sm-aura');
+        const kb = root.querySelector('.sm-kb');
+        if (!head || !torso) return;
+
+        let hx = 60, hy = 23, sx = 60, sy = 38, px = 60, py = 72, cx = 60, cy = 55;
+        let lA = [[60, 40], [45, 55], [40, 70]];
+        let rA = [[60, 40], [75, 55], [80, 70]];
+        let lL = [[60, 72], [51, 89], [49, 105]];
+        let rL = [[60, 72], [69, 89], [71, 105]];
+        let sRx = 18, aR = 0, kbShow = false, kbX = 60, kbY = 60;
+
+        switch (type) {
+          /* ---- AEROBIC MOVES ---- */
+          case 'hops': {
+            const b = Math.abs(Math.sin(t * 6.5));
+            const dy = -b * 9;
+            hy += dy; sy += dy; py += dy; cy += dy;
+            lL = [[60, py], [49, 88 + dy * 0.5], [49, 105 + dy * 0.7]];
+            rL = [[60, py], [71, 88 + dy * 0.5], [71, 105 + dy * 0.7]];
+            lA = [[60, sy + 2], [44, sy + 17 + b * 3], [41, sy + 32 + b * 4]];
+            rA = [[60, sy + 2], [76, sy + 17 + b * 3], [79, sy + 32 + b * 4]];
+            sRx = 18 - b * 5;
+            break;
+          }
+          case 'squatRaise': {
+            const s = (Math.sin(t * 2.4) + 1) / 2;
+            const d = s * 20;
+            hy += d; sy += d; py += d; cy += d;
+            lL = [[60, py], [42 - s * 4, 86 + d * 0.2], [48, 105]];
+            rL = [[60, py], [78 + s * 4, 86 + d * 0.2], [72, 105]];
+            const lift = s * 36;
+            lA = [[60, sy + 2], [46, sy + 12 - lift * 0.6], [36, sy + 24 - lift]];
+            rA = [[60, sy + 2], [76, sy + 12 - lift * 0.6], [88, sy + 24 - lift]];
+            break;
+          }
+          case 'armSwings': {
+            const ang = Math.sin(t * 3.2) * 1.15;
+            const ang2 = Math.sin(t * 3.2 + 0.35) * 1.1;
+            const bob = Math.abs(Math.cos(t * 3.2)) * 2.5;
+            hy += bob; sy += bob; py += bob; cy += bob;
+            rA = [[60, sy + 2], [60 + Math.sin(ang) * 18, sy + 2 + Math.cos(ang) * 18], [60 + Math.sin(ang) * 35, sy + 2 + Math.cos(ang) * 35]];
+            lA = [[60, sy + 2], [60 + Math.sin(ang2) * 17, sy + 2 + Math.cos(ang2) * 17], [60 + Math.sin(ang2) * 34, sy + 2 + Math.cos(ang2) * 34]];
+            break;
+          }
+          case 'chestOpeners': {
+            const open = Math.sin(t * 2.8);
+            const sp = open * 30;
+            lA = [[60, 41], [60 - Math.abs(sp) * 0.55, 42 + (open < 0 ? 4 : -2)], [60 - sp, 43 + (open < 0 ? 6 : -4)]];
+            rA = [[60, 41], [60 + Math.abs(sp) * 0.55, 42 + (open < 0 ? 4 : -2)], [60 + sp, 43 + (open < 0 ? 6 : -4)]];
+            aR = open > 0 ? open * 12 : 0;
+            break;
+          }
+          case 'trunkTwists': {
+            const tw = Math.sin(t * 3.4);
+            hx = 60 + tw * 4; cx = 60 + tw * 3;
+            lL = [[60, 72], [44, 89], [40, 105]];
+            rL = [[60, 72], [76, 89], [80, 105]];
+            lA = [[60 + tw * 3, 41], [45 + tw * 22, 54 - Math.abs(tw) * 4], [48 + tw * 28, 63 - Math.abs(tw) * 6]];
+            rA = [[60 + tw * 3, 41], [75 + tw * 22, 54 - Math.abs(tw) * 4], [72 + tw * 28, 63 - Math.abs(tw) * 6]];
+            break;
+          }
+          case 'armRaises': {
+            const lift = (Math.sin(t * 2.0) + 1) / 2;
+            const ang = lift * 2.75;
+            lA = [[60, 40], [60 - Math.sin(ang) * 18, 40 + Math.cos(ang) * 18], [60 - Math.sin(ang) * 35, 40 + Math.cos(ang) * 35]];
+            rA = [[60, 40], [60 + Math.sin(ang) * 18, 40 + Math.cos(ang) * 18], [60 + Math.sin(ang) * 35, 40 + Math.cos(ang) * 35]];
+            aR = lift * 14;
+            break;
+          }
+          case 'zenSwings': {
+            const sw = Math.sin(t * 3.0);
+            const lag = Math.sin(t * 3.0 - 0.5);
+            const bob = Math.abs(Math.cos(t * 3.0)) * 3;
+            hy += bob; sy += bob; py += bob; cy += bob;
+            lA = [[60, sy + 2], [46 + sw * 16, sy + 18], [44 + lag * 24, sy + 33 - Math.abs(lag) * 8]];
+            rA = [[60, sy + 2], [74 + sw * 16, sy + 18], [76 + lag * 24, sy + 33 - Math.abs(lag) * 8]];
+            break;
+          }
+          case 'marchSlaps': {
+            const ph = Math.sin(t * 4.2);
+            const lu = Math.max(0, ph), ru = Math.max(0, -ph);
+            lL = [[60, 72], [48, 89 - lu * 22], [48, 105 - lu * 20]];
+            rL = [[60, 72], [72, 89 - ru * 22], [72, 105 - ru * 20]];
+            rA = lu > 0.1 ? [[60, 40], [62, 56], [49, 88 - lu * 21]] : [[60, 40], [76, 54], [82, 66]];
+            lA = ru > 0.1 ? [[60, 40], [58, 56], [71, 88 - ru * 21]] : [[60, 40], [44, 54], [38, 66]];
+            break;
+          }
+          case 'yogiSquat': {
+            const s = (Math.sin(t * 2.2) + 1) / 2;
+            const d = s * 22;
+            hy += d; sy += d; py += d; cy += d;
+            lL = [[60, py], [36 - s * 4, 86 + d * 0.25], [40, 105]];
+            rL = [[60, py], [84 + s * 4, 86 + d * 0.25], [80, 105]];
+            lA = [[60, sy + 2], [47, sy + 14], [58, sy + 12]];
+            rA = [[60, sy + 2], [73, sy + 14], [62, sy + 12]];
+            break;
+          }
+          case 'horseDance': {
+            const sh = Math.sin(t * 2.6) * 8;
+            const d = 16 + Math.abs(Math.cos(t * 2.6)) * 4;
+            hx += sh; sx += sh; px += sh; cx += sh;
+            hy += d; sy += d; py += d; cy += d;
+            lL = [[px, py], [35 + sh * 0.4, 87], [36, 105]];
+            rL = [[px, py], [85 + sh * 0.4, 87], [84, 105]];
+            lA = [[sx, sy + 2], [sx - 16, sy + 14], [sx - 10, py - 2]];
+            rA = [[sx, sy + 2], [sx + 16, sy + 14], [sx + 10, py - 2]];
+            break;
+          }
+          case 'tapping': {
+            const tap = Math.sin(t * 9.0), tap2 = Math.cos(t * 9.0);
+            lA = [[60, 41], [43, 52], [56 + tap * 3, 47 + tap2 * 3]];
+            rA = [[60, 41], [77, 52], [64 - tap * 3, 47 - tap2 * 3]];
+            aR = 10 + Math.abs(tap) * 6;
+            break;
+          }
+          case 'breathing': {
+            const br = (Math.sin(t * 1.6) + 1) / 2;
+            hy -= br * 2; sy -= br * 1.5; cx = 60 + br * 2.5;
+            lA = [[60, sy + 2], [46 - br * 2, 55], [57, 63]];
+            rA = [[60, sy + 2], [74 + br * 2, 55], [63, 63]];
+            aR = 6 + br * 18;
+            break;
+          }
+          case 'bodyWaves': {
+            const w = Math.sin(t * 3.0), w2 = Math.cos(t * 3.0), b = (w + 1) * 3;
+            hx = 60 + w * 6; hy = 23 + b; sx = 60 + w2 * 5; sy = 38 + b;
+            cx = 60 - w * 9; px = 60 - w2 * 4; py = 72 + b * 0.6;
+            lL = [[px, py], [50 + w2 * 4, 89], [49, 105]];
+            rL = [[px, py], [70 + w2 * 4, 89], [71, 105]];
+            lA = [[sx, sy + 2], [sx - 14, sy + 16], [sx - 16 - w * 5, sy + 30]];
+            rA = [[sx, sy + 2], [sx + 14, sy + 16], [sx + 16 - w * 5, sy + 30]];
+            break;
+          }
+          case 'armWaves': {
+            const w1 = Math.sin(t * 3.4), w2 = Math.sin(t * 3.4 - 0.9), w3 = Math.sin(t * 3.4 - 1.8);
+            lA = [[60, 41], [42, 41 - w1 * 10], [25, 43 - w2 * 13 - w3 * 4]];
+            rA = [[60, 41], [78, 41 + w1 * 10], [95, 43 + w2 * 13 + w3 * 4]];
+            break;
+          }
+          case 'windmill': {
+            const tilt = Math.sin(t * 2.5), bd = Math.abs(tilt) * 10;
+            lL = [[60, 72], [42, 89], [38, 105]];
+            rL = [[60, 72], [78, 89], [82, 105]];
+            sx = 60 + tilt * 14; sy = 38 + bd; hx = 60 + tilt * 19; hy = 23 + bd * 1.2; cx = 60 + tilt * 7;
+            const dx = Math.cos(tilt * 0.95) * 26, dy = Math.sin(tilt * 0.95) * 26;
+            lA = [[sx, sy + 1], [sx - dx * 0.5, sy - dy * 0.5], [sx - dx, sy - dy]];
+            rA = [[sx, sy + 1], [sx + dx * 0.5, sy + dy * 0.5], [sx + dx, sy + dy]];
+            break;
+          }
+
+          /* ---- KETTLEBELL MOVES ---- */
+          case 'kbHalo': {
+            kbShow = true;
+            const ang = t * 3.2;
+            kbX = 60 + Math.cos(ang) * 18;
+            kbY = 20 + Math.sin(ang) * 5;
+            lA = [[60, 38], [45, 24], [kbX - 3, kbY]];
+            rA = [[60, 38], [75, 24], [kbX + 3, kbY]];
+            break;
+          }
+          case 'kbSwing': {
+            kbShow = true;
+            const ph = (Math.sin(t * 3.4) + 1) / 2; // 0 = hinge back, 1 = top float
+            const hinge = 1 - ph;
+            sx = 60 - hinge * 14; sy = 38 + hinge * 14;
+            hx = 60 - hinge * 18; hy = 23 + hinge * 18;
+            px = 60 + hinge * 6; py = 72 + hinge * 3;
+            cx = (sx + px) / 2; cy = (sy + py) / 2;
+            lL = [[px, py], [48, 89], [46, 105]];
+            rL = [[px, py], [72, 89], [74, 105]];
+            const armAng = -0.35 + ph * 1.9; // back through legs -> horizontal
+            kbX = sx + Math.sin(armAng) * 32;
+            kbY = sy + Math.cos(armAng) * 32;
+            rA = [[sx, sy + 2], [(sx + kbX) / 2, (sy + kbY) / 2], [kbX, kbY]];
+            lA = [[sx, sy + 2], [sx + 10, sy + 14], [sx + 14, sy + 24]];
+            break;
+          }
+          case 'kbCleanPress': {
+            kbShow = true;
+            const cyc = (t * 2.2) % (Math.PI * 2);
+            const press = (Math.sin(cyc) + 1) / 2;
+            kbX = 74;
+            kbY = 38 - press * 28;
+            rA = [[60, 38], [76, 44 - press * 20], [kbX, kbY]];
+            lA = [[60, 38], [44, 52], [38, 66]];
+            break;
+          }
+          case 'kbGoblet': {
+            kbShow = true;
+            const s = (Math.sin(t * 2.2) + 1) / 2;
+            const d = s * 22;
+            hy += d; sy += d; py += d; cy += d;
+            lL = [[60, py], [40 - s * 4, 86 + d * 0.25], [46, 105]];
+            rL = [[60, py], [80 + s * 4, 86 + d * 0.25], [74, 105]];
+            kbX = 60; kbY = sy + 9;
+            lA = [[60, sy + 2], [48, sy + 15], [56, kbY]];
+            rA = [[60, sy + 2], [72, sy + 15], [64, kbY]];
+            break;
+          }
+          case 'kbRdl': {
+            kbShow = true;
+            const h = (Math.sin(t * 2.2) + 1) / 2;
+            sx = 60 - h * 24; sy = 38 + h * 20;
+            hx = 60 - h * 31; hy = 23 + h * 25;
+            px = 60 + h * 6; py = 72;
+            cx = (sx + px) / 2; cy = (sy + py) / 2;
+            lL = [[px, py], [56, 89], [56, 105]];
+            rL = [[px, py], [72 + h * 4, 88], [76 + h * 6, 105]]; // kickstand back
+            kbX = sx + 2; kbY = sy + 30;
+            lA = [[sx, sy + 2], [sx + 1, sy + 16], [kbX, kbY]];
+            rA = [[sx, sy + 2], [sx + 3, sy + 16], [kbX + 2, kbY]];
+            break;
+          }
+          case 'kbSnatch': {
+            kbShow = true;
+            const ph = (Math.sin(t * 3.0) + 1) / 2;
+            const h = 1 - ph;
+            sx = 60 - h * 12; sy = 38 + h * 12;
+            hx = 60 - h * 16; hy = 23 + h * 15;
+            px = 60 + h * 5; py = 72;
+            cx = (sx + px) / 2; cy = (sy + py) / 2;
+            kbX = sx + 6 + ph * 4;
+            kbY = sy + 28 - ph * 56;
+            rA = [[sx, sy + 2], [sx + 10, (sy + kbY) / 2], [kbX, kbY]];
+            lA = [[sx, sy + 2], [sx - 14, sy + 14], [sx - 18, sy + 26]];
+            break;
+          }
+          case 'kbHighPull': {
+            kbShow = true;
+            const ph = (Math.sin(t * 3.2) + 1) / 2;
+            const h = 1 - ph;
+            sx = 60 - h * 10; sy = 38 + h * 10;
+            hx = 60 - h * 13; hy = 23 + h * 12;
+            kbX = 60; kbY = 68 - ph * 32;
+            lA = [[sx, sy + 2], [42, sy + 10 - ph * 14], [kbX - 3, kbY]];
+            rA = [[sx, sy + 2], [78, sy + 10 - ph * 14], [kbX + 3, kbY]];
+            break;
+          }
+          case 'kbWoodchop': {
+            kbShow = true;
+            const sw = Math.sin(t * 2.8); // -1 low left, +1 high right
+            hx = 60 + sw * 4; cx = 60 + sw * 3;
+            lL = [[60, 72], [44, 89], [40, 105]];
+            rL = [[60, 72], [76, 89], [80, 105]];
+            kbX = 60 + sw * 26;
+            kbY = 46 - sw * 22;
+            lA = [[60, 39], [(60 + kbX) / 2 - 4, (39 + kbY) / 2], [kbX - 2, kbY]];
+            rA = [[60, 39], [(60 + kbX) / 2 + 4, (39 + kbY) / 2], [kbX + 2, kbY]];
+            break;
+          }
+
+          /* ---- CORE BURN MOVES ---- */
+          case 'jumpingJacks': {
+            const j = (Math.sin(t * 5.2) + 1) / 2;
+            const lift = j * 4;
+            hy -= lift; sy -= lift; py -= lift; cy -= lift;
+            lL = [[60, py], [52 - j * 12, 88 - lift], [50 - j * 18, 105 - lift]];
+            rL = [[60, py], [68 + j * 12, 88 - lift], [70 + j * 18, 105 - lift]];
+            const ang = j * 2.8;
+            lA = [[60, sy + 2], [60 - Math.sin(ang) * 18, sy + 2 + Math.cos(ang) * 18], [60 - Math.sin(ang) * 34, sy + 2 + Math.cos(ang) * 34]];
+            rA = [[60, sy + 2], [60 + Math.sin(ang) * 18, sy + 2 + Math.cos(ang) * 18], [60 + Math.sin(ang) * 34, sy + 2 + Math.cos(ang) * 34]];
+            break;
+          }
+          case 'pushups': {
+            // Side-view horizontal plank pushup
+            const p = (Math.sin(t * 2.8) + 1) / 2; // 0 = bottom, 1 = top
+            const drop = (1 - p) * 14;
+            hx = 26; hy = 66 + drop;
+            sx = 36; sy = 70 + drop;
+            px = 84; py = 84 + drop * 0.3;
+            cx = (sx + px) / 2; cy = (sy + py) / 2;
+            lL = [[px, py], [92, 92], [100, 103]];
+            rL = [[px, py], [92, 92], [100, 103]];
+            const elbowX = 36 + (1 - p) * 10;
+            const elbowY = 86 + drop * 0.5;
+            rA = [[sx, sy], [elbowX, elbowY], [36, 103]];
+            lA = [[sx, sy], [elbowX - 3, elbowY], [33, 103]];
+            sRx = 34;
+            break;
+          }
+          case 'airSquats': {
+            const s = (Math.sin(t * 3.0) + 1) / 2;
+            const d = s * 22;
+            hy += d; sy += d; py += d; cy += d;
+            lL = [[60, py], [44 - s * 4, 86 + d * 0.25], [48, 105]];
+            rL = [[60, py], [76 + s * 4, 86 + d * 0.25], [72, 105]];
+            lA = [[60, sy + 2], [48, sy + 12 - s * 10], [40, sy + 22 - s * 20]];
+            rA = [[60, sy + 2], [72, sy + 12 - s * 10], [80, sy + 22 - s * 20]];
+            break;
+          }
+          case 'mountainClimbers': {
+            const ph = Math.sin(t * 5.6);
+            const k1 = Math.max(0, ph), k2 = Math.max(0, -ph);
+            hx = 26; hy = 64; sx = 36; sy = 68; px = 82; py = 82; cx = 59; cy = 75;
+            rA = [[sx, sy], [36, 86], [36, 103]];
+            lA = [[sx, sy], [33, 86], [33, 103]];
+            rL = [[px, py], [88 - k1 * 34, 92 - k1 * 12], [100 - k1 * 38, 103 - k1 * 6]];
+            lL = [[px, py], [88 - k2 * 34, 92 - k2 * 12], [100 - k2 * 38, 103 - k2 * 6]];
+            sRx = 34;
+            break;
+          }
+          case 'spiderClimbers': {
+            const ph = Math.sin(t * 3.6);
+            const k1 = Math.max(0, ph), k2 = Math.max(0, -ph);
+            hx = 26; hy = 64; sx = 36; sy = 68; px = 82; py = 82; cx = 59; cy = 75;
+            rA = [[sx, sy], [36, 86], [36, 103]];
+            lA = [[sx, sy], [33, 86], [33, 103]];
+            // Step all the way up near hands
+            rL = [[px, py], [88 - k1 * 46, 92 - k1 * 16], [100 - k1 * 56, 103]];
+            lL = [[px, py], [88 - k2 * 46, 92 - k2 * 16], [100 - k2 * 56, 103]];
+            sRx = 34;
+            break;
+          }
+          case 'suitcaseCrunch': {
+            // Supine floor tuck
+            const c = (Math.sin(t * 2.8) + 1) / 2; // 0 = extended, 1 = tucked
+            px = 60; py = 96;
+            sx = 30 + c * 14; sy = 94 - c * 22;
+            hx = sx - 8 + c * 3; hy = sy - 3 - c * 6;
+            cx = (sx + px) / 2; cy = 96;
+            rL = [[px, py], [80 - c * 22, 94 - c * 24], [98 - c * 38, 92 - c * 14]];
+            lL = [[px, py], [80 - c * 22, 94 - c * 24], [98 - c * 38, 92 - c * 14]];
+            rA = [[sx, sy], [sx + 10, sy + 4], [sx + 18 + c * 2, sy + 2]];
+            lA = [[sx, sy], [sx + 10, sy + 4], [sx + 18 + c * 2, sy + 2]];
+            sRx = 34;
+            break;
+          }
+          case 'bicycleCrunch': {
+            const ph = Math.sin(t * 3.6);
+            const k1 = Math.max(0, ph), k2 = Math.max(0, -ph);
+            px = 60; py = 96; sx = 38; sy = 80; hx = 30; hy = 73; cx = 49; cy = 92;
+            rL = [[px, py], [82 - k1 * 24, 92 - k1 * 20], [98 - k1 * 34, 88 - k1 * 14]];
+            lL = [[px, py], [82 - k2 * 24, 92 - k2 * 20], [98 - k2 * 34, 88 - k2 * 14]];
+            rA = [[sx, sy], [32 + k2 * 14, 70], [30 + k2 * 24, 72]];
+            lA = [[sx, sy], [32 + k1 * 14, 70], [30 + k1 * 24, 72]];
+            sRx = 34;
+            break;
+          }
+          case 'legLifts': {
+            const lift = (Math.sin(t * 2.4) + 1) / 2; // 0 = low hover, 1 = vertical 90 deg
+            px = 58; py = 96; sx = 30; sy = 96; hx = 22; hy = 94; cx = 44; cy = 96;
+            const ang = lift * 1.45;
+            const kneeX = px + Math.cos(ang) * 20;
+            const kneeY = py - Math.sin(ang) * 20;
+            const footX = px + Math.cos(ang) * 40;
+            const footY = py - Math.sin(ang) * 40;
+            rL = [[px, py], [kneeX, kneeY], [footX, footY]];
+            lL = [[px, py], [kneeX - 2, kneeY], [footX - 2, footY]];
+            rA = [[sx, sy], [44, 98], [56, 98]];
+            lA = [[sx, sy], [44, 98], [56, 98]];
+            sRx = 36;
+            break;
+          }
+          case 'forearmPlank': {
+            const br = Math.sin(t * 2.2) * 1.2;
+            hx = 26; hy = 76 + br; sx = 36; sy = 80 + br; px = 86; py = 86 + br; cx = 61; cy = 83 + br;
+            rA = [[sx, sy], [34, 102], [48, 102]];
+            lA = [[sx, sy], [31, 102], [45, 102]];
+            rL = [[px, py], [94, 94], [100, 103]];
+            lL = [[px, py], [94, 94], [100, 103]];
+            aR = 8 + Math.abs(br) * 5;
+            sRx = 36;
+            break;
+          }
+          case 'sidePlank': {
+            const pulse = Math.sin(t * 2.4) * 3;
+            hx = 30; hy = 62 - pulse; sx = 40; sy = 68 - pulse; px = 76; py = 84 - pulse; cx = 58; cy = 76 - pulse;
+            // Bottom supporting elbow + top hand on hip
+            rA = [[sx, sy], [38, 102], [50, 102]];
+            lA = [[sx, sy], [56, 62 - pulse], [72, 80 - pulse]];
+            rL = [[px, py], [88, 93], [100, 103]];
+            lL = [[px, py], [88, 91], [100, 100]];
+            sRx = 34;
+            break;
+          }
+        }
+
+        head.setAttribute('cx', hx.toFixed(1));
+        head.setAttribute('cy', hy.toFixed(1));
+        torso.setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}`);
+        armL.setAttribute('points', lA.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '));
+        armR.setAttribute('points', rA.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '));
+        legL.setAttribute('points', lL.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '));
+        legR.setAttribute('points', rL.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '));
+        if (shadow) shadow.setAttribute('rx', Math.max(8, sRx).toFixed(1));
+        if (aura) aura.setAttribute('r', Math.max(0, aR).toFixed(1));
+        if (kb) {
+          if (kbShow) {
+            kb.style.display = 'block';
+            kb.setAttribute('transform', `translate(${kbX.toFixed(1)}, ${kbY.toFixed(1)})`);
+          } else {
+            kb.style.display = 'none';
+          }
+        }
+      });
+
+      requestAnimationFrame(animateStickmen);
+    }
+
+    function renderRoutineHeader() {
+      const r = DATA[activeRoutineKey];
+      document.body.setAttribute('data-routine', activeRoutineKey);
+      document.getElementById('headerTitle').textContent = r.title;
+      document.getElementById('headerSubtitle').textContent = r.subtitle;
+      document.getElementById('routineMetaText').innerHTML = r.meta;
+
+      // Update queue count badge
+      document.getElementById('queueBadge').textContent = queues[activeRoutineKey].size;
+
+      // Render category pills
+      const pillsWrap = document.getElementById('categoryPills');
+      const allCats = [...r.categories, { id: 'queued', label: `Queue (${queues[activeRoutineKey].size})` }];
+      pillsWrap.innerHTML = allCats.map(c => `
+        <button class="pill ${activeCategory === c.id ? 'active' : ''}" data-cat="${c.id}">${c.label}</button>
+      `).join('');
+
+      pillsWrap.querySelectorAll('.pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderRoutineHeader();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const r = DATA[activeRoutineKey];
+      const qSet = queues[activeRoutineKey];
+      const q = searchTerm.trim().toLowerCase();
+
+      const filtered = r.items.filter(item => {
+        const catOk =
+          activeCategory === 'all' ||
+          (activeCategory === 'queued' && qSet.has(item.id)) ||
+          item.cat === activeCategory;
+        const searchOk =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.aliases.some(a => a.toLowerCase().includes(q)) ||
+          item.instructions.toLowerCase().includes(q);
+        return catOk && searchOk;
+      });
+
+      const grid = document.getElementById('cardsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--text-dim);">No matching exercises found. Try clearing your search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const inQueue = qSet.has(item.id);
+        const isDone = completedIds.has(item.id);
+        return `
+          <article class="card ${inQueue ? 'queued' : ''} ${isDone ? 'completed' : ''}">
+            <div>
+              <div class="card-top">
+                <div class="card-badges">
+                  <span class="num-badge">${item.num}</span>
+                  <span class="cat-tag">${item.catLabel}</span>
+                </div>
+                <div class="card-top-btns">
+                  <button class="q-btn ${inQueue ? 'active' : ''}" data-qid="${item.id}">
+                    ${inQueue ? '✓ Queue' : '+ Queue'}
+                  </button>
+                  <button class="done-btn" data-doneid="${item.id}" title="Mark Completed">✓</button>
+                </div>
+              </div>
+
+              <h3>${item.name}</h3>
+              <div class="aliases">${item.aliases.join(' · ')}</div>
+
+              <div class="stage">
+                <span class="rep-pill">${item.rep}</span>
+                <svg viewBox="0 0 120 120">${getStickmanSVG(item.anim)}</svg>
+                <span class="tempo-pill">${item.tempo}</span>
+              </div>
+
+              <p class="desc">${item.instructions}</p>
+            </div>
+
+            <div class="card-actions">
+              <button class="video-btn" data-vid="${item.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <span>Watch Video / GIF</span>
+              </button>
+              <button class="solo-btn" data-soloid="${item.id}" title="Run Timer for This Move">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-qid');
+          if (qSet.has(id)) qSet.delete(id); else qSet.add(id);
+          renderRoutineHeader();
+          renderCards();
+        });
+      });
+
+      grid.querySelectorAll('.done-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-doneid');
+          if (completedIds.has(id)) completedIds.delete(id); else completedIds.add(id);
+          renderCards();
+        });
+      });
+
+      grid.querySelectorAll('.video-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-vid');
+          const item = r.items.find(x => x.id === id);
+          if (item) openVideoModal(item);
+        });
+      });
+
+      grid.querySelectorAll('.solo-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-soloid');
+          const item = r.items.find(x => x.id === id);
+          if (item) startWorkout([item]);
+        });
+      });
+    }
+
+    /* ---- VIDEO & GIF MODAL ---- */
+    function openVideoModal(item) {
+      currentModalItem = item;
+      document.getElementById('mCatTag').textContent = `${item.catLabel} • ${item.rep}`;
+      document.getElementById('mTitle').textContent = `${item.num}. ${item.name}`;
+      document.getElementById('mAliases').textContent = `Also known as: ${item.aliases.join(' · ')}`;
+      document.getElementById('mTempo').textContent = item.tempo;
+      document.getElementById('mInstructions').textContent = item.instructions;
+      document.getElementById('mBenefit').textContent = item.benefit;
+      document.getElementById('mStickmanSvg').innerHTML = getStickmanSVG(item.anim);
+
+      const input = document.getElementById('mSearchInput');
+      input.value = item.query;
+      updateModalSearch(item.query);
+
+      document.getElementById('videoModal').classList.add('open');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('videoModal').classList.remove('open');
+      document.getElementById('mIframe').src = 'about:blank';
+    }
+
+    function updateModalSearch(raw) {
+      const q = raw.trim() || (currentModalItem ? currentModalItem.name : 'exercise');
+      const enc = encodeURIComponent(q);
+      document.getElementById('linkYt').href = `https://www.youtube.com/results?search_query=${enc}`;
+      document.getElementById('linkShorts').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(q + ' #shorts')}`;
+      document.getElementById('linkGoogle').href = `https://www.google.com/search?tbm=vid&q=${enc}`;
+      document.getElementById('linkGiphy').href = `https://giphy.com/search/${encodeURIComponent(q.replace(/\s+/g, '-'))}`;
+      document.getElementById('mIframe').src = `https://www.youtube-nocookie.com/embed?listType=search&list=${enc}`;
+    }
+
+    /* ---- GUIDED TIMER PLAYER ---- */
+    function getIntervals() {
+      const w = parseInt(document.getElementById('wkIntervalSel').value, 10) || 45;
+      return { work: w, rest: w === 60 ? 15 : 10 };
+    }
+
+    function startWorkout(customList = null) {
+      const r = DATA[activeRoutineKey];
+      const qSet = queues[activeRoutineKey];
+      const list = customList || r.items.filter(i => qSet.has(i.id));
+      if (!list.length) {
+        showToast('Select at least 1 exercise in Queue first');
+        return;
+      }
+      wkQueue = list;
+      wkIdx = 0;
+      wkPhase = 'work';
+      wkPaused = false;
+      wkSecs = getIntervals().work;
+      document.getElementById('wkPauseBtn').textContent = 'Pause';
+      document.getElementById('workoutModal').classList.add('open');
+      renderWorkoutStep();
+      beep(780, 0.16);
+      clearInterval(wkTimer);
+      wkTimer = setInterval(tickWorkout, 1000);
+    }
+
+    function closeWorkout() {
+      clearInterval(wkTimer);
+      wkTimer = null;
+      document.getElementById('workoutModal').classList.remove('open');
+    }
+
+    function renderWorkoutStep() {
+      const cur = wkQueue[wkIdx];
+      const nxt = wkQueue[wkIdx + 1];
+      document.getElementById('wkStep').textContent = wkIdx + 1;
+      document.getElementById('wkTotal').textContent = wkQueue.length;
+      document.getElementById('wkProgress').style.width = `${((wkIdx + 1) / wkQueue.length) * 100}%`;
+
+      const badge = document.getElementById('wkPhaseBadge');
+      if (wkPhase === 'work') {
+        badge.textContent = `ACTIVE • TARGET: ${cur.rep}`;
+        document.getElementById('wkTitle').textContent = cur.name;
+        document.getElementById('wkTarget').textContent = cur.aliases.join(' · ');
+        document.getElementById('wkCue').textContent = cur.instructions;
+        document.getElementById('wkStickmanSvg').innerHTML = getStickmanSVG(cur.anim);
+      } else {
+        badge.textContent = 'REST & BREATHE';
+        document.getElementById('wkTitle').textContent = nxt ? `Up Next: ${nxt.name}` : 'Cooldown';
+        document.getElementById('wkTarget').textContent = nxt ? `Target: ${nxt.rep}` : '';
+        document.getElementById('wkCue').textContent = nxt ? nxt.benefit : 'Routine complete!';
+        document.getElementById('wkStickmanSvg').innerHTML = getStickmanSVG(nxt ? nxt.anim : 'breathing');
+      }
+      document.getElementById('wkNextName').textContent = nxt ? `${nxt.name} (${nxt.rep})` : 'Routine Complete!';
+      updateTimerText();
+    }
+
+    function updateTimerText() {
+      const m = String(Math.floor(wkSecs / 60)).padStart(2, '0');
+      const s = String(wkSecs % 60).padStart(2, '0');
+      document.getElementById('wkTimer').textContent = `${m}:${s}`;
+    }
+
+    function tickWorkout() {
+      if (wkPaused) return;
+      if (wkSecs > 1) {
+        wkSecs--;
+        if (wkSecs <= 3) beep(520, 0.08);
+        updateTimerText();
+        return;
+      }
+      const { work, rest } = getIntervals();
+      if (wkPhase === 'work') {
+        if (wkIdx < wkQueue.length - 1) {
+          wkPhase = 'rest';
+          wkSecs = rest;
+          beep(440, 0.22);
+          if (navigator.vibrate) navigator.vibrate(150);
+          renderWorkoutStep();
+        } else {
+          clearInterval(wkTimer);
+          beep(880, 0.35);
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          document.getElementById('wkPhaseBadge').textContent = 'ROUTINE COMPLETE!';
+          document.getElementById('wkTimer').textContent = 'DONE';
+          document.getElementById('wkPauseBtn').textContent = 'Restart';
+          wkPaused = true;
+        }
+      } else {
+        wkIdx++;
+        wkPhase = 'work';
+        wkSecs = work;
+        beep(780, 0.18);
+        renderWorkoutStep();
+      }
+    }
+
+    /* ---- INIT & EVENTS ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderRoutineHeader();
+      renderCards();
+      requestAnimationFrame(animateStickmen);
+
+      // Routine Tabs
+      document.querySelectorAll('.routine-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.routine-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeRoutineKey = tab.getAttribute('data-tab');
+          activeCategory = 'all';
+          searchTerm = '';
+          document.getElementById('searchInput').value = '';
+          renderRoutineHeader();
+          renderCards();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Search
+      document.getElementById('searchInput').addEventListener('input', e => {
+        searchTerm = e.target.value;
+        renderCards();
+      });
+
+      // Queue & Check Controls
+      document.getElementById('selectAllBtn').addEventListener('click', () => {
+        DATA[activeRoutineKey].items.forEach(i => queues[activeRoutineKey].add(i.id));
+        renderRoutineHeader();
+        renderCards();
+        showToast('All moves added to queue');
+      });
+      document.getElementById('clearQueueBtn').addEventListener('click', () => {
+        queues[activeRoutineKey].clear();
+        renderRoutineHeader();
+        renderCards();
+        showToast('Queue cleared');
+      });
+      document.getElementById('resetDoneBtn').addEventListener('click', () => {
+        DATA[activeRoutineKey].items.forEach(i => completedIds.delete(i.id));
+        renderCards();
+        showToast('Checkmarks reset');
+      });
+
+      // Speed & Theme
+      const speeds = [1.0, 1.4, 0.7];
+      let sIdx = 0;
+      document.getElementById('speedBtn').addEventListener('click', e => {
+        sIdx = (sIdx + 1) % speeds.length;
+        speedMult = speeds[sIdx];
+        e.currentTarget.textContent = `${speedMult.toFixed(1)}x`;
+      });
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        document.documentElement.classList.toggle('light');
+      });
+
+      // Video Modal
+      document.getElementById('closeVideoModalBtn').addEventListener('click', closeVideoModal);
+      document.getElementById('videoModal').addEventListener('click', e => {
+        if (e.target.id === 'videoModal') closeVideoModal();
+      });
+      document.getElementById('mLoadEmbedBtn').addEventListener('click', () => {
+        updateModalSearch(document.getElementById('mSearchInput').value);
+      });
+      document.getElementById('mSearchInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') updateModalSearch(e.target.value);
+      });
+      document.querySelectorAll('.mod-chip').forEach(c => {
+        c.addEventListener('click', () => {
+          if (!currentModalItem) return;
+          const q = `${currentModalItem.name} ${c.getAttribute('data-mod')}`;
+          document.getElementById('mSearchInput').value = q;
+          updateModalSearch(q);
+        });
+      });
+
+      // Workout Player
+      document.getElementById('playRoutineBtn').addEventListener('click', () => startWorkout());
+      document.getElementById('closeWkBtn').addEventListener('click', closeWorkout);
+      document.getElementById('wkPauseBtn').addEventListener('click', e => {
+        if (document.getElementById('wkTimer').textContent === 'DONE') {
+          startWorkout(wkQueue);
+          return;
+        }
+        wkPaused = !wkPaused;
+        e.currentTarget.textContent = wkPaused ? 'Resume' : 'Pause';
+      });
+      document.getElementById('wkPrevBtn').addEventListener('click', () => {
+        if (wkIdx > 0) {
+          wkIdx--; wkPhase = 'work'; wkSecs = getIntervals().work; renderWorkoutStep();
+        }
+      });
+      document.getElementById('wkNextBtn').addEventListener('click', () => {
+        if (wkIdx < wkQueue.length - 1) {
+          wkIdx++; wkPhase = 'work'; wkSecs = getIntervals().work; renderWorkoutStep();
+        }
+      });
+      document.getElementById('wkIntervalSel').addEventListener('change', () => {
+        wkPhase = 'work'; wkSecs = getIntervals().work; renderWorkoutStep();
+      });
+      document.getElementById('wkVideoShortcutBtn').addEventListener('click', () => {
+        wkPaused = true;
+        document.getElementById('wkPauseBtn').textContent = 'Resume';
+        if (wkQueue[wkIdx]) openVideoModal(wkQueue[wkIdx]);
+      });
+    });
+  </script>
+</body>
+</html>
